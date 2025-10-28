@@ -1,0 +1,24 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/chatdb
+    username: chatuser
+    password: chatuser
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+app:
+  api-key: changeme_super_secret_key
+  rate-limit:
+    capacity: 100
+    refill-seconds: 60
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
